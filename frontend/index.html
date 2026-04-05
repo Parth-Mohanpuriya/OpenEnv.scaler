@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrated Clinical Decision Support System</title>
+    <meta name="description" content="AI-driven hospital triage simulation environment dashboard.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Header -->
+        <header class="glass-panel main-header">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>Clinical Decision Support Environment</h1>
+            </div>
+            <div class="header-controls">
+                <select id="task-level" class="glass-input">
+                    <option value="easy">Easy Task</option>
+                    <option value="medium" selected>Medium Task</option>
+                    <option value="hard">Hard Task</option>
+                </select>
+                <button id="reset-btn" class="btn primary-btn">Reset Simulation</button>
+            </div>
+        </header>
+
+        <div class="dashboard-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="glass-panel stats-panel">
+                    <h2>Environment State</h2>
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">Step</span>
+                            <span class="stat-value" id="stat-step">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Survival Rate</span>
+                            <span class="stat-value" id="stat-survival">0%</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Avg Recovery</span>
+                            <span class="stat-value" id="stat-recovery">0%</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Total Reward</span>
+                            <span class="stat-value highlight" id="stat-score">0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel resources-panel">
+                    <h2>Available Resources</h2>
+                    <div class="resource-item">
+                        <span class="res-icon">🛏️</span>
+                        <div class="res-info">
+                            <span class="res-name">ICU Beds</span>
+                            <div class="res-bar-container">
+                                <div class="res-bar" id="icu-bar" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <span class="res-count" id="count-icu">0/0</span>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <span class="res-icon">🫁</span>
+                        <div class="res-info">
+                            <span class="res-name">Ventilators</span>
+                            <div class="res-bar-container">
+                                <div class="res-bar" id="vent-bar" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <span class="res-count" id="count-vent">0/0</span>
+                    </div>
+
+                    <div class="resource-item">
+                        <span class="res-icon">⚕️</span>
+                        <div class="res-info">
+                            <span class="res-name">Doctors</span>
+                            <div class="res-bar-container">
+                                <div class="res-bar" id="doc-bar" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <span class="res-count" id="count-doc">0/0</span>
+                    </div>
+                </div>
+                
+                <div class="global-actions">
+                     <button id="monitor-btn" class="btn secondary-btn full-width">Monitor (Pass Turn)</button>
+                </div>
+                <!-- Episode log container -->
+                <div class="glass-panel logs-panel">
+                    <h3>Simulation Logs</h3>
+                    <div id="logs-container" class="logs-container">
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content: Patients Grid -->
+            <main class="main-content">
+                <div class="section-header">
+                    <h2>Active Patients</h2>
+                    <span class="badge" id="active-patients-count">0</span>
+                </div>
+                
+                <div id="patients-grid" class="patients-grid">
+                    <!-- Cards will be dynamically injected here -->
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
