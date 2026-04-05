@@ -1,0 +1,39 @@
+name: integrated-clinical-decision-support
+version: 1.0.0
+description: >
+  An OpenEnv RL environment simulating a hospital system where an AI agent
+  manages patient triage, ICU resource allocation, and treatment adherence
+  under constrained resources to maximise patient outcomes.
+
+author: OpenEnv Clinical Team
+license: MIT
+
+environment:
+  type: clinical_decision_support
+  api:
+    - reset
+    - step
+    - state
+  models:
+    action: models.ClinicalAction
+    observation: models.ClinicalObservation
+    state: models.ClinicalState
+
+tasks:
+  - name: easy
+    description: Small patient load, generous resources. Stabilise critical patients.
+    max_steps: 30
+  - name: medium
+    description: Moderate volume. Balance triage and ICU allocation.
+    max_steps: 50
+  - name: hard
+    description: High volume, scarce resources, dynamic arrivals, long-term adherence.
+    max_steps: 80
+
+deployment:
+  platform: huggingface-spaces
+  port: 7860
+  resources:
+    cpu: 2
+    memory_gb: 8
+  dockerfile: Dockerfile
